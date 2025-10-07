@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="estilo.css">
+  <title>DecClub / Portfólio</title>
+  <style>
+    /* FUNDO DE PARTÍCULAS COM ANIMAÇÃO MELHORADA */
+    .particulas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: var(--escuro);
+      overflow: hidden;
+    }
+
+    .particula {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.5;
+      animation: flutuar 15s ease-in-out infinite;
+    }
+
+    @keyframes flutuar {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(30px, -20px); }
+      50% { transform: translate(-20px, -40px); }
+      75% { transform: translate(15px, 20px); }
+      100% { transform: translate(0, 0); }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="particulas"></div>
+
+<nav class="navegador">
+  <ul class="menu">
+    <li><a href="#Início" class="menu-link">Início</a></li>
+    <li><a href="#Sobre" class="menu-link">Sobre</a></li>
+    <li><a href="#Projetos" class="menu-link">Projetos</a></li>
+    <li><a href="#contatos" class="menu-link">Contato</a></li>
+  </ul>
+</nav>
+
+<main id="Início" class="cabeçalho">
+  <img src="img/pexels-luis-gomes-166706-546819.jpg" alt="Foto de Elise Fonseca" class="Foto-perfil">
+  <h1>Elise Fonseca</h1>
+  <p class="cabeçalho-subtitulo">Desenvolvedor Front End</p>
+</main>
+
+<section id="Sobre" class="Sobre">
+  <h2 class="sobre-titulo">Sobre Mim</h2>
+  <div class="sobre-caixa">
+    <p class="sobre-paragrafo">
+      Olá, eu sou a Elise. Atualmente, estudo no curso técnico de TI (Desenvolvimento de Sistemas) no Colégio
+      Sinodal. Já criei alguns projetos que você pode conferir acima, e meu objetivo é evoluir na programação,
+      desenvolvendo soluções criativas e úteis.
+    </p>
+  </div>
+</section>
+
+<section id="Projetos" class="Projetos">
+  <h2 class="Projetos-titulo">Meus Projetos</h2>
+  <div class="Projetos-caixa">
+
+    <!-- Projeto 1: Educação Infantil -->
+    <div class="Projetos-card">
+      <img src="img/istockphoto-1401470512-612x612.jpg" alt="projeto 1" class="Projetos-imagem">
+      <div class="caixas-textos">
+        <h3 class="info-projects">Educação Infantil</h3>
+        <p class="paragrafo-projects">
+          Este projeto foi um dos mais completos que desenvolvi no início, reunindo nosso conhecimento e aprendizado no site.
+          Ele aborda a importância da educação infantil e apresenta formas de os pais ensinarem seus filhos da melhor maneira possível.
+        </p>
+        <a href="https://elisefonseca1.github.io/" target="_blank">Visitar site</a>
+      </div>
+    </div>
+
+    <!-- Projeto 2: Carrosel de Moletons -->
+    <div class="Projetos-card">
+      <img src="img/pexels-relab-251117597-12555790.jpg" alt="projeto 2" class="Projetos-imagem">
+      <div class="caixas-textos">
+        <h3 class="info-projects">Carrosel de Moletons</h3>
+        <p class="paragrafo-projects">
+          Um carrossel interativo para exibição de produtos de moletons, com navegação por setas, preços variados (de R$ 159,00 a R$ 199,90) e opções de tamanhos.
+          Inclui itens como Moletom Branco, Classic Verde, Preto, Olive Verde, Azul e Roxo, com destaque para o Moletom Urban Cinza.
+        </p>
+        <a href="https://elisefonseca1.github.io/Carossel-Moletons.git.io/" target="_blank">Visitar site</a>
+      </div>
+    </div>
+
+    <!-- Projeto 3: Carrosel de Carros -->
+    <div class="Projetos-card">
+      <img src="img/pexels-jose-mueses-540180-1280560.jpg" alt="projeto 3" class="Projetos-imagem">
+      <div class="caixas-textos">
+        <h3 class="info-projects">Carrosel de Carros</h3>
+        <p class="paragrafo-projects">
+          Este é um espaço para quem ama carros, reunindo histórias e curiosidades dos modelos antigos que encantam pela nostalgia, e dos carros modernos que impressionam pela tecnologia e design.
+          Aqui você vai encontrar informações que celebram a paixão por automóveis em todas as suas formas.
+        </p>
+        <a href="https://elisefonseca1.github.io/carrosel.carros.git.io/" target="_blank">Ver projeto</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="Contatos" id="contatos">
+  <h2 class="Contatos-titulo">Entre em Contato</h2>
+  <form class="formulario-contato">
+    <div class="campo">
+      <label for="nome">Nome</label>
+      <input type="text" id="nome" placeholder="Digite seu nome" required>
+    </div>
+
+    <div class="campo">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" placeholder="Digite seu e-mail">
+    </div>
+
+    <div class="campo">
+      <label for="mensagem">Mensagem</label>
+      <textarea id="mensagem" rows="4" placeholder="Digite sua mensagem" required></textarea>
+    </div>
+
+    <button id="botao-whatsapp" class="botao-enviar">Enviar mensagem no WhatsApp</button>
+  </form>
+</section>
+
+<script>
+  // Criar partículas dinamicamente
+  const container = document.querySelector('.particulas');
+  const cores = ['#547acc', '#1E90FF', '#00CED1', '#8A2BE2', '#FF69B4'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.classList.add('particula');
+    const size = Math.random() * 15 + 5;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.backgroundColor = cores[Math.floor(Math.random() * cores.length)];
+    p.style.top = Math.random() * window.innerHeight + 'px';
+    p.style.left = Math.random() * window.innerWidth + 'px';
+    p.style.animationDuration = (10 + Math.random() * 10) + 's';
+    container.appendChild(p);
+  }
+
+  // WhatsApp
+  const botao = document.getElementById('botao-whatsapp');
+  botao.addEventListener('click', function(event) {
+    event.preventDefault();
+
+    const nome = document.getElementById('nome').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const mensagem = document.getElementById('mensagem').value.trim();
+
+    if (!nome || !mensagem) {
+      alert('Por favor, preencha seu nome e mensagem!');
+      return;
+    }
+
+    let texto = `Olá! Meu nome é ${nome}.`;
+    if (email) texto += ` Meu e-mail é ${email}.`;
+    texto += `\n\n${mensagem}`;
+
+    const textoEncoded = encodeURIComponent(texto);
+    const numero = "555192950957";
+    const link = `https://wa.me/${numero}?text=${textoEncoded}`;
+    window.open(link, '_blank');
+  });
+</script>
+
+</body>
+</html>
